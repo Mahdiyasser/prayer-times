@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SALATY | Prayer Times</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="blur-bg"></div>
+    
+    <div class="app-container">
+        <nav class="glass-nav">
+            <div class="brand">
+                <i class="fa-solid fa-mosque"></i>
+                <span><b>SALATY</b></span>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="cityInput" placeholder="Enter city name...">
+                <button id="searchBtn"><i class="fa-solid fa-location-arrow"></i></button>
+            </div>
+        </nav>
+
+        <header class="main-header glass">
+            <div class="header-left">
+                <h1 id="locationName">---</h1>
+                <p id="currentDate">---</p>
+                <div class="meta-info">
+                    <span><i class="fa-solid fa-temperature-half"></i> <b id="temp">0</b>°C</span>
+                    <span><i class="fa-solid fa-compass"></i> Qibla: <b id="qiblaDir">0</b>°</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="countdown-label">NEXT PRAYER IN</div>
+                <div id="countdownTimer">00:00:00</div>
+                <div class="progress-track">
+                    <div id="progressBar" class="progress-fill"></div>
+                </div>
+            </div>
+        </header>
+
+        <div class="view-switcher glass">
+            <button class="tab-btn active" data-view="daily">DAILY</button>
+            <button class="tab-btn" data-view="monthly">MONTHLY</button>
+            <button class="tab-btn" data-view="yearly">YEARLY</button>
+        </div>
+
+        <section id="dailyView" class="view-section">
+            <div id="dailyGrid" class="prayer-cards-container"></div>
+        </section>
+
+        <section id="tableView" class="view-section hidden">
+            <div class="table-wrapper glass">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>DATE</th>
+                            <th>FAJR</th>
+                            <th>SUNRISE</th>
+                            <th>DHUHR</th>
+                            <th>ASR</th>
+                            <th>MAGHRIB</th>
+                            <th>ISHA</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="map-section">
+            <div class="map-container glass">
+                <div class="overlay-text">REGIONAL VIEW</div>
+                <iframe id="mapFrame" width="100%" height="100%" frameborder="0" style="border:0; filter: invert(90%) hue-rotate(180deg) contrast(1.2);" allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <footer>
+            <p>Prayer Engine Made By Mahdi Yasser And Powerd By MuslimSalat API <br> All Rights Reserved © 2026</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
