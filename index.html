@@ -1,87 +1,888 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SALATY | Prayer Times</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- ═══════════════════════════════════════════
+         PRIMARY META TAGS
+    ═══════════════════════════════════════════ -->
+    <title>صلاتي | مواقيت الصلاة</title>
+    <meta name="title"       content="صلاتي | مواقيت الصلاة">
+    <meta name="description" content="صلاتي — تطبيق مواقيت الصلاة الإسلامية. اعرف أوقات الفجر والشروق والظهر والعصر والمغرب والعشاء لأي مدينة في العالم، مع اتجاه القبلة والتقويم الهجري.">
+    <meta name="keywords"    content="مواقيت الصلاة, صلاتي, أوقات الصلاة, الفجر, الشروق, الظهر, العصر, المغرب, العشاء, القبلة, التقويم الهجري, prayer times, islamic prayer, salah times, qibla direction, fajr, dhuhr, asr, maghrib, isha, hijri calendar, muslim prayer app">
+    <meta name="author"      content="Mahdi Yasser">
+    <meta name="robots"      content="index, follow">
+    <meta name="revisit-after" content="7 days">
+    <meta name="language"    content="Arabic">
+    <meta name="generator"   content="Mahdi Yasser">
+    <meta name="category"    content="Islamic, Religion, Prayer Times">
+    <meta name="classification" content="Islamic Prayer Times Application">
+    <meta name="rating"      content="general">
+
+    <!-- ═══════════════════════════════════════════
+         CANONICAL & ALTERNATE LINKS
+    ═══════════════════════════════════════════ -->
+    <link rel="canonical" href="https://salaty.mahdiyasser.site/">
+    <link rel="alternate" hreflang="ar" href="https://salaty.mahdiyasser.site/">
+    <link rel="alternate" hreflang="x-default" href="https://salaty.mahdiyasser.site/">
+
+    <!-- ═══════════════════════════════════════════
+         OPEN GRAPH / FACEBOOK
+    ═══════════════════════════════════════════ -->
+    <meta property="og:type"        content="website">
+    <meta property="og:url"         content="https://salaty.mahdiyasser.site/">
+    <meta property="og:title"       content="صلاتي | مواقيت الصلاة">
+    <meta property="og:description" content="اعرف مواقيت الصلاة الدقيقة لأي مدينة في العالم — الفجر، الشروق، الظهر، العصر، المغرب، العشاء — مع اتجاه القبلة والتقويم الهجري.">
+    <meta property="og:image"       content="https://salaty.mahdiyasser.site/favicon.ico">
+    <meta property="og:image:alt"   content="صلاتي — تطبيق مواقيت الصلاة">
+    <meta property="og:site_name"   content="صلاتي | Salaty">
+    <meta property="og:locale"      content="ar_EG">
+    <meta property="og:locale:alternate" content="en_US">
+
+    <!-- ═══════════════════════════════════════════
+         TWITTER / X CARD
+    ═══════════════════════════════════════════ -->
+    <meta name="twitter:card"        content="summary_large_image">
+    <meta name="twitter:url"         content="https://salaty.mahdiyasser.site/">
+    <meta name="twitter:title"       content="صلاتي | مواقيت الصلاة">
+    <meta name="twitter:description" content="اعرف مواقيت الصلاة الدقيقة لأي مدينة في العالم — الفجر، الشروق، الظهر، العصر، المغرب، العشاء — مع اتجاه القبلة والتقويم الهجري.">
+    <meta name="twitter:image"       content="https://salaty.mahdiyasser.site/favicon.ico">
+    <meta name="twitter:image:alt"   content="صلاتي — تطبيق مواقيت الصلاة">
+    <!-- ═══════════════════════════════════════════
+         THEME & APP APPEARANCE
+    ═══════════════════════════════════════════ -->
+    <meta name="theme-color"                content="#C9A84C">
+    <meta name="msapplication-navbutton-color" content="#C9A84C">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title"  content="صلاتي">
+    <meta name="application-name"            content="صلاتي | Salaty">
+    <meta name="mobile-web-app-capable"      content="yes">
+    <meta name="format-detection"            content="telephone=no">
+
+    <!-- ═══════════════════════════════════════════
+         FAVICONS
+    ═══════════════════════════════════════════ -->
+    <link rel="icon"             type="image/x-icon" href="https://salaty.mahdiyasser.site/favicon.ico">
+    <link rel="shortcut icon"    type="image/x-icon" href="https://salaty.mahdiyasser.site/favicon.ico">
+    <link rel="apple-touch-icon"                     href="https://salaty.mahdiyasser.site/favicon.ico">
+
+    <!-- ═══════════════════════════════════════════
+         JSON-LD STRUCTURED DATA
+    ═══════════════════════════════════════════ -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "صلاتي | Salaty",
+      "url": "https://salaty.mahdiyasser.site/",
+      "description": "Islamic prayer times application showing accurate Fajr, Sunrise, Dhuhr, Asr, Maghrib and Isha times for any city in the world, with Qibla direction and Hijri calendar.",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Any",
+      "inLanguage": ["ar", "en"],
+      "isAccessibleForFree": true,
+      "author": {
+        "@type": "Person",
+        "name": "Mahdi Yasser",
+        "url": "https://mahdiyasser.site/",
+        "sameAs": [
+          "https://github.com/Mahdiyasser",
+          "https://instagram.com/mahdiyasser1",
+          "https://threads.com/@mahdiyasser1",
+          "https://www.tiktok.com/@_mahdiyasser_"
+        ]
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Daily prayer times for any city",
+        "Monthly and yearly prayer timetable",
+        "Qibla direction compass",
+        "Hijri calendar",
+        "Next prayer countdown timer",
+        "City search with auto-complete"
+      ]
+    }
+    </script>
+
+    <!-- ═══════════════════════════════════════════
+         FONTS & EXTERNAL RESOURCES
+    ═══════════════════════════════════════════ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://mahdiyasser.site/tools/stuff/icon-picker/7.1.0/css/all.min.css">
+
+    <style>
+    /* ================================================================
+       SECTION: CSS Variables & Reset
+    ================================================================ */
+    :root {
+        --gold:        #C9A84C;
+        --gold-light:  #F0D080;
+        --gold-deep:   #8B6914;
+        --bg:          #0A0800;
+        --bg2:         #110E00;
+        --bg3:         #1A1500;
+        --panel:       rgba(20, 16, 0, 0.85);
+        --border:      rgba(201, 168, 76, 0.25);
+        --border-glow: rgba(201, 168, 76, 0.6);
+        --text:        #EDE8D5;
+        --text-dim:    #9A8F6A;
+        --text-muted:  #5A5035;
+        --active-bg:   rgba(201, 168, 76, 0.08);
+        --shadow:      0 8px 40px rgba(0,0,0,0.7);
+        --font-body:   'Cairo', sans-serif;
+        --font-display:'Amiri', serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+        font-family: var(--font-body);
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        overflow-x: hidden;
+        direction: rtl;
+    }
+
+    /* ================================================================
+       SECTION: Background & Atmosphere
+    ================================================================ */
+    .atmosphere {
+        position: fixed; inset: 0; z-index: 0; pointer-events: none;
+        background:
+            radial-gradient(ellipse 80% 40% at 50% 0%,   rgba(201,168,76,0.07) 0%, transparent 60%),
+            radial-gradient(ellipse 60% 60% at 0%   100%, rgba(139,105,20,0.05) 0%, transparent 50%),
+            radial-gradient(ellipse 60% 60% at 100% 100%, rgba(201,168,76,0.04) 0%, transparent 50%);
+    }
+    .atmosphere::after {
+        content: '';
+        position: absolute; inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A84C' fill-opacity='0.015'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* ================================================================
+       SECTION: Layout Wrapper
+    ================================================================ */
+    .wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 16px 60px; }
+
+    /* ================================================================
+       SECTION: Ornamental Dividers
+    ================================================================ */
+    .ornament {
+        display: flex; align-items: center; gap: 12px;
+        color: var(--gold-deep); font-size: 0.7rem; letter-spacing: 4px;
+        text-transform: uppercase; margin: 8px 0;
+    }
+    .ornament::before, .ornament::after {
+        content: ''; flex: 1; height: 1px;
+        background: linear-gradient(90deg, transparent, var(--gold-deep), transparent);
+    }
+
+    /* ================================================================
+       SECTION: Navigation Bar
+    ================================================================ */
+    .nav {
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 18px 28px; margin-bottom: 24px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 0 0 20px 20px;
+        border-top: none;
+        box-shadow: var(--shadow);
+    }
+    .brand {
+        font-family: var(--font-display);
+        font-size: 1.9rem; font-weight: 700;
+        color: var(--gold);
+        display: flex; align-items: center; gap: 10px;
+        text-shadow: 0 0 30px rgba(201,168,76,0.4);
+        letter-spacing: 2px;
+    }
+    .brand i { font-size: 1.5rem; }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+
+    /* ================================================================
+       SECTION: Search & City Selector
+    ================================================================ */
+    .search-wrap { position: relative; }
+    .search-input {
+        background: rgba(0,0,0,0.5); border: 1px solid var(--border);
+        border-radius: 50px; color: var(--text); padding: 10px 44px 10px 18px;
+        font-family: var(--font-body); font-size: 0.9rem; width: 240px;
+        outline: none; transition: all 0.3s;
+    }
+    .search-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.1); }
+    .search-input::placeholder { color: var(--text-muted); }
+    .search-btn {
+        position: absolute; left: 8px; top: 50%; transform: translateY(-50%);
+        background: var(--gold); border: none; color: #000; width: 30px; height: 30px;
+        border-radius: 50%; cursor: pointer; font-size: 0.75rem;
+        display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+    }
+    .search-btn:hover { background: var(--gold-light); }
+    .search-results {
+        position: absolute; top: calc(100% + 6px); right: 0; left: 0;
+        background: #1A1500; border: 1px solid var(--border);
+        border-radius: 12px; overflow: hidden; z-index: 200;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.8);
+        display: none;
+    }
+    .search-results.open { display: block; }
+    .search-result-item {
+        padding: 12px 18px; cursor: pointer; font-size: 0.88rem;
+        border-bottom: 1px solid var(--border); transition: background 0.15s;
+        display: flex; align-items: center; gap: 10px;
+    }
+    .search-result-item:last-child { border-bottom: none; }
+    .search-result-item:hover { background: var(--active-bg); color: var(--gold); }
+    .search-result-item i { color: var(--gold-deep); font-size: 0.8rem; }
+
+    /* ================================================================
+       SECTION: Header Card
+    ================================================================ */
+    .header-card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 36px 40px;
+        margin-bottom: 20px;
+        display: grid; grid-template-columns: 1.4fr 1fr;
+        gap: 30px; align-items: center;
+        box-shadow: var(--shadow);
+        position: relative; overflow: hidden;
+    }
+    .header-card::before {
+        content: '';
+        position: absolute; top: 0; right: 0;
+        width: 300px; height: 300px;
+        background: radial-gradient(circle, rgba(201,168,76,0.04) 0%, transparent 70%);
+        pointer-events: none;
+    }
+    .location-name {
+        font-family: var(--font-display);
+        font-size: 2.6rem; font-weight: 700;
+        color: var(--gold); line-height: 1.1;
+        text-shadow: 0 0 40px rgba(201,168,76,0.3);
+    }
+    .location-date {
+        color: var(--text-dim); font-size: 0.85rem; margin: 6px 0 16px;
+        letter-spacing: 1px;
+    }
+    .location-date .hijri { color: var(--gold-deep); margin-right: 8px; }
+    .meta-chips { display: flex; gap: 10px; flex-wrap: wrap; }
+    .chip {
+        background: rgba(201,168,76,0.07); border: 1px solid var(--border);
+        border-radius: 20px; padding: 6px 14px; font-size: 0.78rem;
+        display: flex; align-items: center; gap: 6px; color: var(--text-dim);
+    }
+    .chip i { color: var(--gold); }
+    .chip b { color: var(--gold-light); }
+
+    .countdown-side { text-align: center; }
+    .cd-label { font-size: 0.65rem; letter-spacing: 4px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; margin-bottom: 8px; }
+    .cd-timer { font-family: var(--font-display); font-size: 4.2rem; font-weight: 700; color: var(--gold); line-height: 1; text-shadow: 0 0 40px rgba(201,168,76,0.5); letter-spacing: -2px; }
+    .cd-next-prayer { color: var(--text-dim); font-size: 0.8rem; margin-top: 8px; }
+    .cd-next-prayer span { color: var(--gold-light); font-weight: 600; }
+    .progress-track { width: 100%; height: 4px; background: rgba(201,168,76,0.1); border-radius: 4px; margin-top: 14px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold-deep), var(--gold)); border-radius: 4px; transition: width 1s linear; }
+
+    /* ================================================================
+       SECTION: View Tabs
+    ================================================================ */
+    .tabs {
+        display: flex; gap: 6px; padding: 6px;
+        background: var(--panel); border: 1px solid var(--border);
+        border-radius: 16px; margin-bottom: 20px; width: fit-content;
+        box-shadow: var(--shadow); margin-left: auto; margin-right: auto;
+    }
+    .tab-btn {
+        background: transparent; border: none; color: var(--text-muted);
+        padding: 10px 28px; border-radius: 10px; cursor: pointer;
+        font-family: var(--font-body); font-weight: 700; font-size: 0.78rem;
+        letter-spacing: 2px; transition: all 0.25s;
+    }
+    .tab-btn.active { background: var(--gold); color: #000; }
+    .tab-btn:not(.active):hover { color: var(--gold); }
+
+    /* ================================================================
+       SECTION: Daily Prayer Cards
+    ================================================================ */
+    .prayer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .p-card {
+        background: var(--panel); border: 1px solid var(--border);
+        border-radius: 20px; padding: 28px 16px;
+        text-align: center; cursor: default;
+        box-shadow: var(--shadow);
+        transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        position: relative; overflow: hidden;
+    }
+    .p-card::before {
+        content: ''; position: absolute; inset: 0;
+        background: radial-gradient(circle at 50% 0%, rgba(201,168,76,0.05), transparent 60%);
+        pointer-events: none;
+    }
+    .p-card.active { border-color: var(--gold); background: rgba(201,168,76,0.06); box-shadow: 0 0 30px rgba(201,168,76,0.15), var(--shadow); }
+    .p-icon { font-size: 1.4rem; color: var(--gold-deep); margin-bottom: 10px; }
+    .p-card.active .p-icon { color: var(--gold); }
+    .p-name { font-family: var(--font-display); font-size: 1.1rem; color: var(--text); margin-bottom: 4px; }
+    .p-time { font-size: 1.5rem; font-weight: 700; color: var(--gold); font-family: var(--font-display); }
+    .p-label { font-size: 0.6rem; letter-spacing: 3px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 6px; }
+
+    /* ================================================================
+       SECTION: Table View
+    ================================================================ */
+    .hidden { display: none !important; }
+    .table-wrap { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); }
+    .table-inner { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th { padding: 14px 16px; text-align: right; color: var(--gold); font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; background: rgba(0,0,0,0.3); border-bottom: 1px solid var(--border); white-space: nowrap; }
+    td { padding: 11px 16px; color: var(--text-dim); font-size: 0.82rem; border-bottom: 1px solid rgba(201,168,76,0.04); white-space: nowrap; }
+    tr:hover td { background: var(--active-bg); color: var(--text); }
+    tr.today-row td { background: rgba(201,168,76,0.05); color: var(--gold-light); }
+
+    /* ================================================================
+       SECTION: Map
+    ================================================================ */
+    .map-section { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); }
+    .map-label { padding: 14px 20px; color: var(--gold-deep); font-size: 0.72rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px; }
+    iframe { display: block; width: 100%; height: 280px; border: none; }
+
+    /* ================================================================
+       SECTION: Toast
+    ================================================================ */
+    .spinner { width: 40px; height: 40px; border-radius: 50%; border: 3px solid rgba(201,168,76,0.15); border-top-color: var(--gold); animation: spin 0.8s linear infinite; margin: 40px auto; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .toast-container { position: fixed; top: 24px; left: 50%; transform: translateX(-50%); z-index: 2000; }
+    .toast { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 24px; color: var(--text); font-size: 0.88rem; box-shadow: var(--shadow); margin-bottom: 8px; animation: toastIn 0.3s ease; display: flex; align-items: center; gap: 10px; }
+    .toast.success { border-color: rgba(26,138,74,0.4); }
+    .toast.success i { color: #4ade80; }
+    .toast.error   { border-color: rgba(220,38,38,0.4); }
+    .toast.error   i { color: #f87171; }
+    .toast.info    i { color: var(--gold); }
+    @keyframes toastIn { from { opacity:0; transform:translateY(-10px); } to { opacity:1; transform:translateY(0); } }
+
+    footer { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 0.78rem; border-top: 1px solid var(--border); margin-top: 20px; }
+    footer .footer-brand { font-family: var(--font-display); color: var(--gold-deep); font-size: 1.1rem; margin-bottom: 6px; }
+
+    @media (max-width: 768px) {
+        .nav { flex-direction: column; gap: 14px; padding: 16px; }
+        .search-input { width: 100%; }
+        .search-wrap { width: 100%; }
+        .nav-actions { width: 100%; justify-content: space-between; }
+        .header-card { grid-template-columns: 1fr; text-align: center; padding: 24px 20px; }
+        .meta-chips { justify-content: center; }
+        .cd-timer { font-size: 3.2rem; }
+        .location-name { font-size: 2rem; }
+        .prayer-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 480px) {
+        .prayer-grid { grid-template-columns: repeat(2, 1fr); }
+        .cd-timer { font-size: 2.6rem; }
+        .tab-btn { padding: 8px 16px; font-size: 0.7rem; }
+    }
+    </style>
 </head>
 <body>
-    <div class="blur-bg"></div>
-    
-    <div class="app-container">
-        <nav class="glass-nav">
-            <div class="brand">
-                <i class="fa-solid fa-mosque"></i>
-                <span><b>SALATY</b></span>
-            </div>
-            <div class="search-bar">
-                <input type="text" id="cityInput" placeholder="Enter city name...">
-                <button id="searchBtn"><i class="fa-solid fa-location-arrow"></i></button>
-            </div>
-        </nav>
 
-        <header class="main-header glass">
-            <div class="header-left">
-                <h1 id="locationName">---</h1>
-                <p id="currentDate">---</p>
-                <div class="meta-info">
-                    <span><i class="fa-solid fa-temperature-half"></i> <b id="temp">0</b>°C</span>
-                    <span><i class="fa-solid fa-compass"></i> Qibla: <b id="qiblaDir">0</b>°</span>
-                </div>
-            </div>
-            <div class="header-right">
-                <div class="countdown-label">NEXT PRAYER IN</div>
-                <div id="countdownTimer">00:00:00</div>
-                <div class="progress-track">
-                    <div id="progressBar" class="progress-fill"></div>
-                </div>
-            </div>
-        </header>
+<div class="atmosphere"></div>
 
-        <div class="view-switcher glass">
-            <button class="tab-btn active" data-view="daily">DAILY</button>
-            <button class="tab-btn" data-view="monthly">MONTHLY</button>
-            <button class="tab-btn" data-view="yearly">YEARLY</button>
+<div class="wrap">
+    <!-- ── Navigation ── -->
+    <nav class="nav glass">
+        <div class="brand">
+            <i class="fa-solid fa-mosque"></i>
+            صلاتي
         </div>
+        <div class="nav-actions">
+            <div class="search-wrap">
+                <input type="text" id="cityInput" class="search-input" placeholder="ابحث عن مدينة..." autocomplete="off">
+                <button class="search-btn" id="searchBtn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                <div class="search-results" id="searchResults"></div>
+            </div>
+        </div>
+    </nav>
 
-        <section id="dailyView" class="view-section">
-            <div id="dailyGrid" class="prayer-cards-container"></div>
-        </section>
+    <!-- ── Header Card ── -->
+    <div class="header-card">
+        <div>
+            <div id="locationName" class="location-name">--- ---</div>
+            <div id="currentDate" class="location-date">---</div>
+            <div class="meta-chips">
+                <div class="chip"><i class="fa-solid fa-temperature-half"></i> <b id="temp">--</b>°م</div>
+                <div class="chip"><i class="fa-solid fa-compass"></i> القبلة: <b id="qiblaDir">--</b>°</div>
+                <div class="chip"><i class="fa-solid fa-cloud-sun"></i> <b id="weatherDesc">--</b></div>
+            </div>
+        </div>
+        <div class="countdown-side">
+            <div class="cd-label">الصلاة القادمة</div>
+            <div id="countdownTimer" class="cd-timer">٠٠:٠٠:٠٠</div>
+            <div class="cd-next-prayer">صلاة <span id="nextPrayerName">---</span> الساعة <span id="nextPrayerTime">--:--</span></div>
+            <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+        </div>
+    </div>
 
-        <section id="tableView" class="view-section hidden">
-            <div class="table-wrapper glass">
+    <!-- ── View Tabs ── -->
+    <div class="tabs">
+        <button class="tab-btn active" data-view="daily"><i class="fa-solid fa-sun"></i> اليوم</button>
+        <button class="tab-btn" data-view="monthly"><i class="fa-solid fa-calendar"></i> الشهر</button>
+        <button class="tab-btn" data-view="yearly"><i class="fa-solid fa-calendar-days"></i> السنة</button>
+    </div>
+
+    <!-- ── Daily View ── -->
+    <section id="dailyView">
+        <div id="dailyGrid" class="prayer-grid"></div>
+    </section>
+
+    <!-- ── Monthly / Yearly Table View ── -->
+    <section id="tableView" class="hidden">
+        <div class="table-wrap">
+            <div class="table-inner">
                 <table>
                     <thead>
                         <tr>
-                            <th>DATE</th>
-                            <th>FAJR</th>
-                            <th>SUNRISE</th>
-                            <th>DHUHR</th>
-                            <th>ASR</th>
-                            <th>MAGHRIB</th>
-                            <th>ISHA</th>
+                            <th><i class="fa-solid fa-calendar-day"></i> التاريخ</th>
+                            <th><i class="fa-solid fa-moon"></i> الفجر</th>
+                            <th><i class="fa-solid fa-sun"></i> الشروق</th>
+                            <th><i class="fa-solid fa-circle-half-stroke"></i> الظهر</th>
+                            <th><i class="fa-solid fa-cloud-sun"></i> العصر</th>
+                            <th><i class="fa-solid fa-cloud-moon"></i> المغرب</th>
+                            <th><i class="fa-solid fa-star-and-crescent"></i> العشاء</th>
                         </tr>
                     </thead>
                     <tbody id="tableBody"></tbody>
                 </table>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <section class="map-section">
-            <div class="map-container glass">
-                <div class="overlay-text">REGIONAL VIEW</div>
-                <iframe id="mapFrame" width="100%" height="100%" frameborder="0" style="border:0; filter: invert(90%) hue-rotate(180deg) contrast(1.2);" allowfullscreen></iframe>
-            </div>
-        </section>
-
-        <footer>
-            <p>Prayer Engine Made By Mahdi Yasser And Powerd By MuslimSalat API <br> All Rights Reserved © 2026</p>
-        </footer>
+    <!-- ── Map ── -->
+    <div class="map-section" style="margin-bottom:24px;">
+        <div class="map-label"><i class="fa-solid fa-map-location-dot"></i> المنطقة</div>
+        <iframe id="mapFrame" src="" allowfullscreen
+            style="filter: invert(90%) hue-rotate(180deg) contrast(1.1) saturate(0.8);">
+        </iframe>
     </div>
 
-    <script src="script.js"></script>
+    <!-- ── Footer ── -->
+    <footer>
+        <div class="footer-brand"><i class="fa-solid fa-mosque"></i> صلاتي</div>
+        <p>مواقيت الصلاة — بيانات من AlAdhan API — صُنع بإتقان © ٢٠٢٦</p>
+    </footer>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+/* ================================================================
+   SECTION: Constants & State
+================================================================ */
+const ALADHAN_BASE = 'https://api.aladhan.com/v1';
+
+const PRAYER_META = {
+    fajr:    { ar: 'الفجر',  icon: 'fa-moon' },
+    sunrise: { ar: 'الشروق', icon: 'fa-sun' },
+    dhuhr:   { ar: 'الظهر',  icon: 'fa-circle-half-stroke' },
+    asr:     { ar: 'العصر',  icon: 'fa-cloud-sun' },
+    maghrib: { ar: 'المغرب', icon: 'fa-cloud-moon' },
+    isha:    { ar: 'العشاء', icon: 'fa-star-and-crescent' }
+};
+
+let STATE = {
+    city:              '',
+    cityDisplay:       '',
+    country:           'Egypt',
+    countryDisplay:    '',
+    lat:               null,
+    lon:               null,
+    todayData:         null,
+    currentView:       'daily',
+    countdownInterval: null
+};
+
+/* ================================================================
+   SECTION: LocalStorage Helpers
+================================================================ */
+function lsGet(k) { try { return JSON.parse(localStorage.getItem(k)); } catch(e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} }
+
+/* ================================================================
+   SECTION: Toast Helper
+================================================================ */
+function toast(msg, type = 'info') {
+    const icons = { success:'fa-circle-check', error:'fa-circle-xmark', info:'fa-circle-info' };
+    const el = document.createElement('div');
+    el.className = `toast ${type}`;
+    el.innerHTML = `<i class="fa-solid ${icons[type]}"></i> ${msg}`;
+    document.getElementById('toastContainer').appendChild(el);
+    setTimeout(() => el.remove(), 3500);
+}
+
+/* ================================================================
+   SECTION: Arabic Numerals
+================================================================ */
+function toArabicNums(str) {
+    return String(str).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+}
+
+/* ================================================================
+   SECTION: API — Fetch Prayer Times
+================================================================ */
+async function fetchPrayerTimes(city, country, date) {
+    const d   = date || formatDate(new Date());
+    const url = `${ALADHAN_BASE}/timingsByCity/${d}?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=5`;
+    const r   = await fetch(url);
+    const j   = await r.json();
+    if (j.code !== 200) throw new Error(j.status || 'API Error');
+    return j.data;
+}
+
+async function fetchMonthlyTimes(city, country, year, month) {
+    const url = `${ALADHAN_BASE}/calendarByCity/${year}/${month}?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=5`;
+    const r   = await fetch(url);
+    const j   = await r.json();
+    if (j.code !== 200) throw new Error(j.status || 'API Error');
+    return j.data;
+}
+
+async function fetchYearlyTimes(city, country, year) {
+    const months  = Array.from({length:12}, (_,i) => fetchMonthlyTimes(city, country, year, i+1));
+    const results = await Promise.all(months);
+    return results.flat();
+}
+
+function formatDate(d) {
+    const dd = String(d.getDate()).padStart(2,'0');
+    const mm = String(d.getMonth()+1).padStart(2,'0');
+    return `${dd}-${mm}-${d.getFullYear()}`;
+}
+
+/* ================================================================
+   SECTION: City Search
+================================================================ */
+async function searchCities(q) {
+    const [enRes, arRes] = await Promise.all([
+        fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q)}&format=json&limit=6&featureType=city&accept-language=en`),
+        fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q)}&format=json&limit=6&featureType=city&accept-language=ar`)
+    ]);
+    const enData = await enRes.json();
+    const arData = await arRes.json();
+
+    const arById = {};
+    arData.forEach(p => { arById[p.place_id] = p.display_name; });
+
+    return enData.map(p => ({
+        place_id:   p.place_id,
+        city_en:    p.display_name.split(',')[0].trim(),
+        country_en: p.display_name.split(',').slice(-1)[0].trim(),
+        display_ar: arById[p.place_id] || p.display_name,
+        lat:        p.lat,
+        lon:        p.lon,
+    }));
+}
+
+/* ================================================================
+   SECTION: Render Search Results
+================================================================ */
+let searchTimeout;
+document.getElementById('cityInput').addEventListener('input', function() {
+    clearTimeout(searchTimeout);
+    const q = this.value.trim();
+    if (q.length < 2) { closeSearch(); return; }
+    searchTimeout = setTimeout(() => doSearch(q), 400);
+});
+document.getElementById('searchBtn').addEventListener('click', () => {
+    const q = document.getElementById('cityInput').value.trim();
+    if (q) doSearch(q);
+});
+
+async function doSearch(q) {
+    const results = document.getElementById('searchResults');
+    results.innerHTML = '<div class="search-result-item"><i class="fa-solid fa-spinner fa-spin"></i> جاري البحث...</div>';
+    results.classList.add('open');
+    try {
+        const data = await searchCities(q);
+        if (!data.length) {
+            results.innerHTML = '<div class="search-result-item"><i class="fa-solid fa-circle-xmark"></i> لا نتائج</div>';
+            return;
+        }
+        results.innerHTML = data.map(p => {
+            const label = p.display_ar.split(',').slice(0,3).join('،');
+            return `<div class="search-result-item"
+                        data-city="${p.city_en}"
+                        data-country="${p.country_en}"
+                        data-display="${p.display_ar.split(',')[0].trim()}"
+                        data-lat="${p.lat}"
+                        data-lon="${p.lon}">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>${label}</span>
+            </div>`;
+        }).join('');
+        results.querySelectorAll('.search-result-item').forEach(el => {
+            el.addEventListener('click', () => {
+                selectCity(
+                    el.dataset.city,
+                    el.dataset.country,
+                    el.dataset.display,
+                    el.dataset.lat,
+                    el.dataset.lon
+                );
+                closeSearch();
+                document.getElementById('cityInput').value = '';
+            });
+        });
+    } catch(e) {
+        results.innerHTML = '<div class="search-result-item"><i class="fa-solid fa-triangle-exclamation"></i> خطأ في البحث</div>';
+    }
+}
+
+function closeSearch() {
+    document.getElementById('searchResults').classList.remove('open');
+}
+document.addEventListener('click', e => {
+    if (!e.target.closest('.search-wrap')) closeSearch();
+});
+
+/* ================================================================
+   SECTION: Select City & Load Data
+================================================================ */
+async function selectCity(cityEn, countryEn, displayAr, lat, lon) {
+    STATE.city        = cityEn;
+    STATE.country     = countryEn;
+    STATE.cityDisplay = displayAr;
+    STATE.lat         = lat;
+    STATE.lon         = lon;
+    lsSet('salaty_city', { city: cityEn, country: countryEn, cityDisplay: displayAr, lat, lon });
+    await loadTodayView();
+    if (STATE.currentView !== 'daily') loadTableView(STATE.currentView);
+}
+
+/* ================================================================
+   SECTION: Load & Render Today
+================================================================ */
+async function loadTodayView() {
+    const grid = document.getElementById('dailyGrid');
+    grid.innerHTML = '<div class="spinner"></div>';
+
+    try {
+        const todayDate    = new Date();
+        const tomorrowDate = new Date();
+        tomorrowDate.setDate(tomorrowDate.getDate() + 1);
+
+        const [data, tomorrowData] = await Promise.all([
+            fetchPrayerTimes(STATE.city, STATE.country, formatDate(todayDate)),
+            fetchPrayerTimes(STATE.city, STATE.country, formatDate(tomorrowDate))
+        ]);
+
+        STATE.todayData    = data;
+        STATE.tomorrowData = tomorrowData;
+
+        const displayName = STATE.cityDisplay || STATE.city;
+        document.getElementById('locationName').textContent = displayName;
+
+        const gDate = data.date.readable;
+        const hDate = data.date.hijri;
+        document.getElementById('currentDate').innerHTML =
+            `<span class="hijri"><i class="fa-solid fa-star-and-crescent"></i> ${hDate.day} ${hDate.month.ar} ${hDate.year} هـ</span>
+             — ${gDate}`;
+        document.getElementById('qiblaDir').textContent  = toArabicNums(calcQibla(data.meta.latitude, data.meta.longitude));
+        document.getElementById('temp').textContent      = '--';
+        document.getElementById('weatherDesc').textContent = 'لا يوجد';
+
+        document.getElementById('mapFrame').src =
+            `https://maps.google.com/maps?q=${encodeURIComponent(STATE.city + ', ' + STATE.country)}&t=&z=12&ie=UTF8&iwloc=&output=embed`;
+
+        renderDailyCards(data.timings);
+        startCountdown(data.timings, tomorrowData);
+    } catch(e) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:40px;">
+            <i class="fa-solid fa-triangle-exclamation" style="color:var(--gold-deep);font-size:2rem;display:block;margin-bottom:10px;"></i>
+            تعذّر تحميل البيانات. تأكد من اسم المدينة.
+        </div>`;
+        toast('خطأ في تحميل مواقيت الصلاة', 'error');
+    }
+}
+
+/* ================================================================
+   SECTION: Render Daily Cards
+================================================================ */
+function renderDailyCards(timings) {
+    const grid = document.getElementById('dailyGrid');
+    grid.innerHTML = '';
+    const keys = ['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'];
+    keys.forEach(k => {
+        const meta = PRAYER_META[k.toLowerCase()];
+        const card = document.createElement('div');
+        card.className = 'p-card';
+        card.id = `card-${k.toLowerCase()}`;
+        const timeStr = (timings[k] || '').split(' ')[0];
+        card.innerHTML = `
+            <div class="p-icon"><i class="fa-solid ${meta.icon}"></i></div>
+            <div class="p-label">${k}</div>
+            <div class="p-name">${meta.ar}</div>
+            <div class="p-time">${timeStr}</div>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+/* ================================================================
+   SECTION: Qibla Direction
+================================================================ */
+function calcQibla(lat, lon) {
+    const kaabaLat = 21.4225, kaabaLon = 39.8262;
+    const dLon = (kaabaLon - lon) * Math.PI / 180;
+    const lat1 = lat * Math.PI / 180;
+    const lat2 = kaabaLat * Math.PI / 180;
+    const y = Math.sin(dLon) * Math.cos(lat2);
+    const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLon);
+    return Math.round((Math.atan2(y, x) * 180 / Math.PI + 360) % 360);
+}
+
+/* ================================================================
+   SECTION: Countdown Timer
+================================================================ */
+function parseTime(ts, baseDate) {
+    const parts = (ts || '').split(':').map(Number);
+    const d = baseDate ? new Date(baseDate) : new Date();
+    d.setHours(parts[0] || 0, parts[1] || 0, 0, 0);
+    return d;
+}
+
+function startCountdown(timings, tomorrowData) {
+    if (STATE.countdownInterval) clearInterval(STATE.countdownInterval);
+    const prayers = ['Fajr','Dhuhr','Asr','Maghrib','Isha'];
+    const today   = new Date();
+    today.setHours(0,0,0,0);
+    const tomorrow = new Date(today);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+
+    STATE.countdownInterval = setInterval(() => {
+        const now = new Date();
+        let next = null, nextName = null, nextTime = null, prevKey = null;
+        let usingTomorrow = false;
+
+        for (let i = 0; i < prayers.length; i++) {
+            const rawTime = (timings[prayers[i]] || '').split(' ')[0];
+            const t = parseTime(rawTime, today);
+            if (t > now) {
+                next = t; nextName = prayers[i]; nextTime = rawTime;
+                if (i > 0) prevKey = prayers[i-1].toLowerCase();
+                break;
+            }
+            prevKey = prayers[i].toLowerCase();
+        }
+
+        if (!next && tomorrowData) {
+            usingTomorrow = true;
+            const tmTimings = tomorrowData.timings;
+            for (let i = 0; i < prayers.length; i++) {
+                const rawTime = (tmTimings[prayers[i]] || '').split(' ')[0];
+                const t = parseTime(rawTime, tomorrow);
+                if (t > now) {
+                    next = t; nextName = prayers[i]; nextTime = rawTime;
+                    prevKey = null;
+                    break;
+                }
+            }
+
+            const hDate = tomorrowData.date.hijri;
+            document.getElementById('currentDate').innerHTML =
+                `<span class="hijri"><i class="fa-solid fa-star-and-crescent"></i> ${hDate.day} ${hDate.month.ar} ${hDate.year} هـ</span>
+                 — ${tomorrowData.date.readable}`;
+        }
+
+        document.querySelectorAll('.p-card').forEach(c => c.classList.remove('active'));
+        if (!usingTomorrow && prevKey) document.getElementById(`card-${prevKey}`)?.classList.add('active');
+
+        if (next) {
+            const diff = next - now;
+            const h = Math.floor(diff / 3600000);
+            const m = Math.floor((diff % 3600000) / 60000);
+            const s = Math.floor((diff % 60000) / 1000);
+            const fmt = `${toArabicNums(String(h).padStart(2,'0'))}:${toArabicNums(String(m).padStart(2,'0'))}:${toArabicNums(String(s).padStart(2,'0'))}`;
+            document.getElementById('countdownTimer').textContent = fmt;
+            document.getElementById('nextPrayerName').textContent = PRAYER_META[nextName.toLowerCase()]?.ar || nextName;
+            document.getElementById('nextPrayerTime').textContent = nextTime;
+            const pct = 100 - (diff / (4 * 3600000) * 100);
+            document.getElementById('progressBar').style.width = `${Math.min(100, Math.max(0, pct))}%`;
+        }
+    }, 1000);
+}
+
+/* ================================================================
+   SECTION: Tab Views
+================================================================ */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const view = btn.dataset.view;
+        STATE.currentView = view;
+        document.getElementById('dailyView').classList.toggle('hidden', view !== 'daily');
+        document.getElementById('tableView').classList.toggle('hidden', view === 'daily');
+        if (view !== 'daily') loadTableView(view);
+    });
+});
+
+async function loadTableView(view) {
+    const tbody = document.getElementById('tableBody');
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:40px;"><div class="spinner" style="margin:0 auto;"></div></td></tr>';
+    try {
+        const now = new Date();
+        let items;
+        if (view === 'monthly') {
+            items = await fetchMonthlyTimes(STATE.city, STATE.country, now.getFullYear(), now.getMonth()+1);
+        } else {
+            items = await fetchYearlyTimes(STATE.city, STATE.country, now.getFullYear());
+        }
+        const todayStr = formatDate(now);
+        tbody.innerHTML = items.map(d => {
+            const t = d.timings;
+            const isToday = d.date.gregorian.date === todayStr;
+            return `<tr class="${isToday?'today-row':''}">
+                <td>${d.date.readable}<br><small style="color:var(--text-muted)">${d.date.hijri.day} ${d.date.hijri.month.ar}</small></td>
+                <td>${(t.Fajr   ||'').split(' ')[0]}</td>
+                <td>${(t.Sunrise||'').split(' ')[0]}</td>
+                <td>${(t.Dhuhr  ||'').split(' ')[0]}</td>
+                <td>${(t.Asr    ||'').split(' ')[0]}</td>
+                <td>${(t.Maghrib||'').split(' ')[0]}</td>
+                <td>${(t.Isha   ||'').split(' ')[0]}</td>
+            </tr>`;
+        }).join('');
+    } catch(e) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:30px;">خطأ في تحميل البيانات</td></tr>';
+    }
+}
+
+/* ================================================================
+   SECTION: Init
+================================================================ */
+(function init() {
+    const saved = lsGet('salaty_city');
+    if (saved?.city) {
+        STATE.city        = saved.city;
+        STATE.country     = saved.country    || 'Egypt';
+        STATE.cityDisplay = saved.cityDisplay || saved.city;
+        STATE.lat         = saved.lat;
+        STATE.lon         = saved.lon;
+    } else {
+        STATE.city        = 'Cairo';
+        STATE.country     = 'Egypt';
+        STATE.cityDisplay = 'Cairo';
+    }
+    loadTodayView();
+})();
+</script>
+
 </body>
 </html>
